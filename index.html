@@ -712,7 +712,7 @@ function ficha(){
   <div class="grid g4">
    ${kpi("pob", t.pob, 0, "residentes en el territorio", "Censo 2024")}
    ${kpi("piv", t.piv, 0, "inscritos en CESFAM y CECOSF (PIV 2027)", `${esc(t.var)} frente al PIV 2026`)}
-   ${kpi("trab", t.vals.tr_ab, 1, "% de inscritos en tramo FONASA A o B", `red: ${f(D.red.tr_ab,1)}`)}
+   ${kpi("cobi", t.vals.cobi, 0, "de los residentes del territorio está inscrito", `red: ${f(D.red.cobi,0)}%`, "%")}
    ${kpi("n60", t.n60, 0, "personas de 60 años y más", `${f(t.vals.pct_60)}% de los residentes · red: ${f(D.red.pct_60)}%`)}
   </div>
   <div class="stick" id="stick"><span class="stname" aria-hidden="true">CESFAM ${esc(t.name)}</span><div class="stabs" role="tablist" aria-label="Detalle de la ficha">${SECS.map(([k,l]) => `<button type="button" role="tab" id="tb-${k}" aria-controls="s-${k}" data-s="${k}" aria-selected="${k===sec}">${l}</button>${k === "mapa" ? '<span class="tsep" aria-hidden="true"></span>' : ""}`).join("")}</div></div>
@@ -745,7 +745,7 @@ function ficha(){
    <p class="src">Censo 2024 agregado al territorio. Promedio de la red ponderado por población. «Pts» = puntos porcentuales.</p></div>
   <div id="s-ins" class="vstack" role="tabpanel" aria-labelledby="tb-ins"><div class="grid">
    <div class="panel"><div class="qhead"><h3>¿Cuántas personas tiene a cargo y quiénes son?</h3><p class="what">Personas inscritas y validadas por FONASA en el CESFAM y sus CECOSF: la población por la que el municipio recibe el aporte per cápita y la base de las tasas de Salud. El tramo A o B corresponde a personas sin ingresos o con los ingresos más bajos.</p></div>
-    <div class="grid g4">${kpi("piv", t.piv, 0, "inscritos al 30-09-2026", `${esc(t.var)} frente al PIV 2026`)}${kpi("cobi", t.vals.cobi, 0, "de los residentes del territorio está inscrito", `${f(t.pob,0)} residentes · red: ${f(D.red.cobi,0)}%`, "%")}</div>
+    <div class="grid g4">${kpi("piv", t.piv, 0, "inscritos al 30-09-2026", `${esc(t.var)} frente al PIV 2026`)}${kpi("trab", t.vals.tr_ab, 1, "% de inscritos en tramo FONASA A o B", `red: ${f(D.red.tr_ab,1)}`)}</div>
     ${LEG}${cmpBlock(D.insc, t)}<p class="src">PIV 2027 (FONASA). % tramo A o B sobre inscritos con tramo válido: se excluye el tramo «X», un error de digitación.</p>
     <p class="src">Inscritos como % de los residentes: PIV 2027 ÷ población del territorio en el Censo 2024. Se lee como aproximación, porque la inscripción no depende del domicilio. Bajo 100% indica residentes inscritos en otro centro, con ISAPRE o sin inscripción; sobre 100%, inscritos que viven fuera del territorio.</p></div>
    <div class="panel"><div class="qhead"><h3>¿Cómo se reparten los inscritos entre sus centros?</h3><p class="what">Inscritos del CESFAM y de cada centro asociado, con su perfil de edad y tramo de FONASA.</p></div>
